@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Quiz HTML & CSS</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color:#f4f4f4;
+    margin:40px;
+}
+
+h1{
+    text-align:center;
+    color:#333;
+}
+
+form{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    max-width:700px;
+    margin:auto;
+}
+
+fieldset{
+    margin-bottom:20px;
+    border:1px solid #ccc;
+    padding:15px;
+}
+
+legend{
+    font-weight:bold;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    margin-bottom:10px;
+}
+
+input[type="radio"],
+input[type="checkbox"]{
+    width:auto;
+}
+
+input:invalid{
+    border:2px solid red;
+}
+
+input:valid{
+    border:2px solid green;
+}
+
+button{
+    background:#007BFF;
+    color:white;
+    padding:10px;
+    border:none;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Quiz sur les langages HTML et CSS</h1>
+
+<p>
+Ce quiz permet d’évaluer vos connaissances sur les bases du HTML et du CSS.
+Merci de compléter toutes les informations demandées avant d’envoyer le formulaire.
+</p>
+
+<form action="resultat.php" method="POST">
+
+<!-- Identification étudiant -->
+<fieldset>
+<legend>Identification de l'étudiant</legend>
+
+<label for="nom">Nom complet :</label>
+<input type="text" id="nom" name="nom" placeholder="Entrez votre nom complet" required>
+
+<label for="prenom">Prénom :</label>
+<input type="text" id="prenom" name="prenom" placeholder="Entrez votre prénom" required>
+
+<label for="email">Adresse e-mail :</label>
+<input type="email" id="email" name="email" placeholder="exemple@mail.com" required>
+
+</fieldset>
+
+<!-- Date -->
+<fieldset>
+<legend>Date du Quiz</legend>
+
+<label for="datequiz">Date :</label>
+<input type="date" id="datequiz" name="datequiz" required>
+
+<p><em>Remarque : le champ date peut ne pas fonctionner correctement sur certains anciens navigateurs.</em></p>
+
+</fieldset>
+
+<!-- Question radio -->
+<fieldset>
+<legend>Question 1 (choix unique)</legend>
+
+<p>Quel langage structure le contenu d'une page web ?</p>
+
+<input type="radio" id="html" name="q1" value="HTML" required>
+<label for="html">HTML</label><br>
+
+<input type="radio" id="css" name="q1" value="CSS">
+<label for="css">CSS</label><br>
+
+<input type="radio" id="js" name="q1" value="JavaScript">
+<label for="js">JavaScript</label>
+
+</fieldset>
+
+<!-- Question checkbox -->
+<fieldset>
+<legend>Question 2 (choix multiples)</legend>
+
+<p>Quels éléments sont des balises HTML valides ?</p>
+
+<input type="checkbox" id="div" name="q2[]" value="div">
+<label for="div">&lt;div&gt;</label><br>
+
+<input type="checkbox" id="span" name="q2[]" value="span">
+<label for="span">&lt;span&gt;</label><br>
+
+<input type="checkbox" id="color" name="q2[]" value="color">
+<label for="color">&lt;color&gt;</label><br>
+
+<input type="checkbox" id="header" name="q2[]" value="header">
+<label for="header">&lt;header&gt;</label>
+
+</fieldset>
+
+<!-- Liste déroulante -->
+<fieldset>
+<legend>Question 3 (liste déroulante)</legend>
+
+<label for="niveau">Quel est votre niveau en HTML/CSS ?</label>
+
+<select id="niveau" name="niveau" required>
+    <optgroup label="Débutant">
+        <option value="aucune">Aucune connaissance</option>
+        <option value="bases">Bases simples</option>
+    </optgroup>
+
+    <optgroup label="Intermédiaire">
+        <option value="formulaire">Création de formulaires</option>
+        <option value="mise_en_page">Mise en page CSS</option>
+    </optgroup>
+
+    <optgroup label="Avancé">
+        <option value="responsive">Responsive design</option>
+        <option value="animation">Animations CSS</option>
+    </optgroup>
+</select>
+
+</fieldset>
+
+<!-- Zone de texte -->
+<fieldset>
+<legend>Question 4 (réponse libre)</legend>
+
+<label for="code">Écrivez un exemple de code HTML ou CSS :</label>
+
+<textarea id="code" name="code" rows="6" placeholder="Tapez votre code ici..." required></textarea>
+
+</fieldset>
+
+<button type="submit">Envoyer</button>
+
+</form>
+
+</body>
+</html>
